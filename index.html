@@ -188,7 +188,10 @@ document.querySelector("button").addEventListener("click", async function () {
       "https://pixora-ai.poonamdevi5pd.workers.dev",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer " + await window.pixoraGetIdToken()
+},
         body: JSON.stringify({
           businessName,
           product,
@@ -363,6 +366,15 @@ window.pixoraLogin = async function() {
   } catch(error) {
     message.textContent = error.message;
   }
+};
+  window.pixoraGetIdToken = async function() {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("Please login first");
+  }
+
+  return await user.getIdToken();
 };
 
 window.pixoraLogout = async function() {
