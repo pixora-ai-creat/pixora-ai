@@ -302,6 +302,84 @@ savedHistory.forEach(function (content) {
 });
 </script>
 
+<div id="pixoraAuth" style="background:#191a32;border:1px solid #7047ff;border-radius:16px;padding:20px;margin:20px 0;color:white;">
+  <h2 style="text-align:center;">PIXORA AI Account</h2>
+  <p id="authStatus" style="text-align:center;">Checking account...</p>
+
+  <input id="authEmail" type="email" placeholder="Enter Email" style="width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border-radius:9px;">
+
+  <input id="authPassword" type="password" placeholder="Enter Password (6+ characters)" style="width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border-radius:9px;">
+
+  <button onclick="window.pixoraSignup()">Create Account</button>
+  <button onclick="window.pixoraLogin()">Login</button>
+  <button onclick="window.pixoraLogout()">Logout</button>
+  <p id="authMessage" style="text-align:center;"></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB7Hcn-Knb55oHRGPsjWMR5T_oC_rV4XIU",
+  authDomain: "pixora-ai-com.firebaseapp.com",
+  projectId: "pixora-ai-com",
+  storageBucket: "pixora-ai-com.firebasestorage.app",
+  messagingSenderId: "690613390231",
+  appId: "1:690613390231:web:3c2271388c08bcb8a412d2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const message = document.getElementById("authMessage");
+
+window.pixoraSignup = async function() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "Account created successfully!";
+  } catch(error) {
+    message.textContent = error.message;
+  }
+};
+
+window.pixoraLogin = async function() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = "Login successful!";
+  } catch(error) {
+    message.textContent = error.message;
+  }
+};
+
+window.pixoraLogout = async function() {
+  try {
+    await signOut(auth);
+    message.textContent = "Logged out successfully!";
+  } catch(error) {
+    message.textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  document.getElementById("authStatus").textContent =
+    user ? "Logged in: " + user.email : "Not logged in";
+});
+</script>
+
 </body>
 </html>
 
