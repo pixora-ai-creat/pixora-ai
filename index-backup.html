@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="google-site-verification" content="ypG9bgXrA_ffWxrYqsx7m59O8OZMzrH7hUfUl-daMwA" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:radial-gradient(ellipse at top,#211744 0%,#0b0d19 50%,#070810 100%);
+color:white;
+padding:25px 16px;
+min-height:100vh;
+}
+header{
+ font-size:25px;
+ font-weight:bold;
+ color:#a78bfa;
+ margin-bottom:45px;
+}
+main{
+ max-width:600px;
+ margin:auto;
+ text-align:center;
+}
+h1{font-size:38px;margin-bottom:12px}
+p{color:#aaa;line-height:1.6}
+.panel{
+background:linear-gradient(145deg,#191a32,#101222);
+border:1px solid #7047ff;
+border-radius:22px;
+padding:24px;
+margin-top:30px;
+text-align:left;
+box-shadow:0 10px 35px rgba(112,71,255,0.15);
+}
+label{display:block;margin:16px 0 8px}
+input,select,textarea{
+width:100%;
+padding:15px;
+border-radius:12px;
+border:1px solid #514477;
+background:#101225;
+color:white;
+font-size:16px;
+outline:none;
+transition:0.3s;
+box-shadow:inset 0 2px 8px rgba(0,0,0,0.2);
+}
+button{
+width:100%;
+padding:16px;
+margin-top:20px;
+border:0;
+border-radius:12px;
+background:linear-gradient(135deg,#7047ff,#a855f7);
+color:white;
+font-size:17px;
+font-weight:700;
+letter-spacing:0.5px;
+cursor:pointer;
+box-shadow:0 6px 20px rgba(112,71,255,0.3);
+transition:0.3s;
+}
+  @media(max-width:600px){
+main{
+max-width:100%;
+margin:auto;
+}
+.panel{
+padding:18px;
+}
+h1{
+font-size:32px;
+}
+  }
+</style>
+</head>
+<body>
+<header style="
+  text-align:center;
+  padding:22px 10px;
+  color:white;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:3px;
+  background:linear-gradient(135deg,#17172b,#25164a);
+  border-bottom:1px solid #7047ff;
+  text-shadow:0 0 15px #8b5cf6;
+">✦ PIXORA AI</header>
+<main>
+<h1 style="
+  text-align:center;
+  font-size:36px;
+  font-weight:900;
+  color:white;
+  margin-top:30px;
+  letter-spacing:-1px;
+">Create with AI<span style="color:#9b7bff;">.</span></h1>
+<p style="
+  text-align:center;
+  color:#b8b5cc;
+  font-size:15px;
+  line-height:1.7;
+  margin:12px 20px 28px;
+">Your smart AI assistant for creating powerful business content.</p>
+<div class="panel">
+<label>Business Name</label>
+<input placeholder="Enter your business name">
+<label>What do you sell?</label>
+<input placeholder="Example: Clothes, Shoes">
+<label>Content Type</label>
+<select>
+<option>Instagram Caption</option>
+<option>WhatsApp Promotion</option>
+<option>Product Description</option>
+<option>Ad Text</option>
+</select>
+<label>Language</label>
+<select>
+<option>English</option>
+<option>Hindi</option>
+<option>Hinglish</option>
+</select>
+<button>Generate Content ✦</button> 
+  <div id="result" style="
+  white-space: pre-wrap;
+  margin-top: 20px;
+  padding: 18px;
+  background: #17172b;
+  border: 1px solid #7047ff;
+  border-radius: 14px;
+  color: #ffffff;
+  line-height: 1.7;
+  min-height: 60px;
+"></div> 
+  <p id="charCount" style="color:#aaa; font-size:13px; margin-top:8px;">
+Characters: 0
+</p>
+
+<h3 style="color:white; margin-top:25px;">✦ Generation History</h3>
+<div id="history" style="margin-top:12px;"></div>
+  <button id="copyBtn" style="display:none;">Copy Content</button> 
+  <button id="downloadBtn" style="display:none;">Download Content</button>
+  <button id="generateAgainBtn" style="display:none;">Generate Again</button> 
+  <button id="clearBtn" style="display:none; margin-top:12px; padding:12px 20px; background:#8055FF; color:white; border:none; border-radius:10px; cursor:pointer;">Clear Content</button>
+</div>
+</main>
+  <script>
+document.querySelector("button").addEventListener("click", function() {
+  const inputs = document.querySelectorAll("input");
+  const business = inputs[0].value;
+  const product = inputs[1].value;
+  const type = document.querySelectorAll("select")[0].value;
+  const language = document.querySelectorAll("select")[1].value;
+
+  if (!business || !product) {
+    alert("Please enter your business name and product!");
+    return;
+  }
+
+});
+</script>
+</body>
+</html>
+
+<script>
+document.querySelector("button").addEventListener("click", async function () {
+  const businessName = document.querySelectorAll("input")[0].value.trim();
+  const product = document.querySelectorAll("input")[1].value.trim();
+  const contentType = document.querySelector("select").value;
+  const language = document.querySelectorAll("select")[1].value;
+
+  if (!businessName || !product) {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  const button = this;
+  button.disabled = true;
+  button.textContent = "Generating...";
+
+  try {
+    const response = await fetch(
+      https://pixora-ai-v3.poonamdevi5pd.workers.dev
+      {
+        method: "POST",
+        headers: {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer " + await window.pixoraGetIdToken()
+},
+        body: JSON.stringify({
+          businessName,
+          product,
+          contentType,
+          language
+        })
+      }
+    );
+
+    const data = await response.json();
+document.getElementById("result").textContent = data.text;
+    document.getElementById("charCount").textContent =
+  "Characters: " + data.text.length;
+    const historyItem = document.createElement("div");
+historyItem.style.cssText = "background:linear-gradient(145deg,#201b3d,#111426); color:white; padding:16px; margin-top:12px; border-radius:14px; border:1px solid #7047ff; cursor:pointer; box-shadow:0 5px 18px rgba(112,71,255,0.15);";
+historyItem.textContent = data.text;
+
+historyItem.addEventListener("click", function () {
+  document.getElementById("result").textContent = data.text;
+  document.getElementById("charCount").textContent = "Characters: " + data.text.length;
+});
+const savedHistory = JSON.parse(localStorage.getItem("pixoraHistory") || "[]");
+savedHistory.unshift(data.text);
+localStorage.setItem("pixoraHistory", JSON.stringify(savedHistory));
+
+const deleteBtn = document.createElement("button");
+deleteBtn.textContent = "Delete";
+deleteBtn.style.cssText = "background:#7047ff; color:white; border:none; padding:8px 14px; border-radius:8px; margin-top:10px; cursor:pointer;";
+
+deleteBtn.addEventListener("click", function (event) {
+  event.stopPropagation();
+
+  const updatedHistory = JSON.parse(localStorage.getItem("pixoraHistory") || "[]");
+  const index = updatedHistory.indexOf(data.text);
+
+  if (index !== -1) {
+    updatedHistory.splice(index, 1);
+  }
+
+  localStorage.setItem("pixoraHistory", JSON.stringify(updatedHistory));
+  historyItem.remove();
+});
+
+historyItem.appendChild(deleteBtn);
+document.getElementById("history").prepend(historyItem);
+document.getElementById("copyBtn").style.display = "inline-block"; 
+    document.getElementById("downloadBtn").style.display = "inline-block";
+    document.getElementById("generateAgainBtn").style.display = "inline-block"; 
+    document.getElementById("clearBtn").style.display = "inline-block";
+    if (!response.ok) throw new Error(data.error || "Generation failed.");
+
+  
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Content";
+  }
+});
+  document.getElementById("copyBtn").addEventListener("click", async function () {
+  const text = document.getElementById("result").textContent;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    this.textContent = "Copied!";
+setTimeout(() => {
+  this.textContent = "Copy Content";
+}, 2000);
+  } catch (error) {
+    alert("Copy failed. Please try again.");
+  }
+}); 
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+  const text = document.getElementById("result").textContent;
+  const file = new Blob([text], { type: "text/plain" });
+  const link = document.createElement("a");
+
+  link.href = URL.createObjectURL(file);
+  link.download = "PIXORA-AI-Content.txt";
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+});
+  document.getElementById("generateAgainBtn").addEventListener("click", function () {
+  document.querySelector("button").click();
+}); 
+  document.getElementById("clearBtn").addEventListener("click", function () {
+  document.getElementById("result").textContent = "";
+  document.getElementById("charCount").textContent = "Characters: 0";
+
+  document.getElementById("copyBtn").style.display = "none";
+  document.getElementById("downloadBtn").style.display = "none";
+  document.getElementById("generateAgainBtn").style.display = "none";
+  document.getElementById("clearBtn").style.display = "none";
+});
+  const savedHistory = JSON.parse(localStorage.getItem("pixoraHistory") || "[]");
+
+savedHistory.forEach(function (content) {
+  const item = document.createElement("div");
+
+  item.style.cssText = "background:linear-gradient(145deg,#201b3d,#111426); color:white; padding:16px; margin-top:12px; border-radius:14px; border:1px solid #7047ff; cursor:pointer; box-shadow:0 5px 18px rgba(112,71,255,0.15);";
+
+  item.textContent = content;
+
+  item.addEventListener("click", function () {
+    document.getElementById("result").textContent = content;
+    document.getElementById("charCount").textContent = "Characters: " + content.length;
+  });
+
+  document.getElementById("history").appendChild(item);
+});
+</script>
+
+<div id="pixoraAuth" style="background:#191a32;border:1px solid #7047ff;border-radius:16px;padding:20px;margin:20px 0;color:white;">
+  <h2 style="text-align:center;">PIXORA AI Account</h2>
+  <p id="authStatus" style="text-align:center;">Checking account...</p>
+
+  <input id="authEmail" type="email" placeholder="Enter Email" style="width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border-radius:9px;">
+
+  <input id="authPassword" type="password" placeholder="Enter Password (6+ characters)" style="width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border-radius:9px;">
+
+  <button onclick="window.pixoraSignup()">Create Account</button>
+  <button onclick="window.pixoraLogin()">Login</button>
+  <button onclick="window.pixoraLogout()">Logout</button>
+  <p id="authMessage" style="text-align:center;"></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB7Hcn-Knb55oHRGPsjWMR5T_oC_rV4XIU",
+  authDomain: "pixora-ai-com.firebaseapp.com",
+  projectId: "pixora-ai-com",
+  storageBucket: "pixora-ai-com.firebasestorage.app",
+  messagingSenderId: "690613390231",
+  appId: "1:690613390231:web:3c2271388c08bcb8a412d2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const message = document.getElementById("authMessage");
+
+window.pixoraSignup = async function() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "Account created successfully!";
+  } catch(error) {
+    message.textContent = error.message;
+  }
+};
+
+window.pixoraLogin = async function() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = "Login successful!";
+  } catch(error) {
+    message.textContent = error.message;
+  }
+};
+  window.pixoraGetIdToken = async function() {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("Please login first");
+  }
+
+  return await user.getIdToken();
+};
+
+window.pixoraLogout = async function() {
+  try {
+    await signOut(auth);
+    message.textContent = "Logged out successfully!";
+  } catch(error) {
+    message.textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  document.getElementById("authStatus").textContent =
+    user ? "Logged in: " + user.email : "Not logged in";
+});
+</script>
+
+</body>
+</html>
+
+    
